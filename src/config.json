@@ -16,5 +16,15 @@
     }
   },
   "fetchTimeout": 60000,
-  "smsCodeLength": 5
+  "smsCodeLength": 5,
+  "vehicleNameList": {
+    "SEMI_TRAILER": {
+      "name": "полуприцеп",
+      "contentCode": 39
+    },
+    "TRUCK": {
+      "name": "тягач",
+      "contentCode": 40
+    }
+  }
 }
