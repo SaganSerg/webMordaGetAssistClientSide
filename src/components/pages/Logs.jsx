@@ -339,8 +339,8 @@ const LogsWithData = ({ data }) => {
             cargoWeightCalibrated: 17000,
             circuitParams: {
               "20fafe52-dbcf-4a1f-9375-6ac4646f95a5": {
-                empty: 1653,
-                loaded: 3052,
+                empty: 16530,
+                loaded: 30520,
               },
               "039cd9d0-a435-4bb2-9f6e-a7eec87d2893": {
                 empty: 1653,
@@ -847,6 +847,8 @@ const LogsWithData = ({ data }) => {
         ];
   };
   const logs = getLogs();
+  let yes = getContent("70")
+  let no = getContent('71')
   const getLogsArr = (function () {
     return service === "GETpressure"
       ? [
@@ -1042,6 +1044,7 @@ const LogsWithData = ({ data }) => {
                   value: logs.environment.device.internetValidated
                     ? getContent("70") /*Да*/
                     : getContent("71") /*Нет*/,
+                   
                 },
               ],
             },
@@ -1112,9 +1115,12 @@ const LogsWithData = ({ data }) => {
                 },
                 {
                   desc: getContent("69") /*Было отпралено из сохраненных:*/,
+                  // value: logs.environment.weather.fromCache
+                  //   ? getContent("70") /*Да*/
+                  //   : getContent("71") /*Нет*/,
                   value: logs.environment.weather.fromCache
-                    ? getContent("70") /*Да*/
-                    : getContent("71") /*Нет*/,
+                     ? yes /*Да*/
+                    : no /*Нет*/,
                 },
                 //  {desc: getContent('')/**/, value: logs.environment.weather.},
                 //  {desc: getContent('')/**/, value: logs.environment.weather.},
@@ -1379,7 +1385,9 @@ const LogsWithData = ({ data }) => {
 
          
 
-          <WholeVehicle vehicleConf={config?.vehicleConfig} />
+          <WholeVehicle vehicleConf={config?.vehicleConfig} service={service} logs={logs} />
+
+
           <div className="vehicle wholeVehicle__vehicle">
             <div className="vehicle__commonProperty commonPropertyVehicle">
               <h2 className="commonPropertyVehicle__title titleVehicle">
