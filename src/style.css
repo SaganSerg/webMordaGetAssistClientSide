@@ -1706,7 +1706,7 @@ button {
 
 .vehicleConfig .sensor_al {
     position: absolute;
-    top: 35%;
+    top: 525px;
     box-sizing: border-box;
     width: 145px;
     min-height: 100px;
@@ -1756,7 +1756,7 @@ button {
     box-sizing: border-box;
     width: 100%;
     min-height: var(--vehicle-axle-height);
-    margin: 35px 0;
+    margin: 200px 0;
     padding: 12px var(--vehicle-wheel-width) 18px;
     border-bottom: 15px solid var(--vehicle-border-strong);
     display: flex;

@@ -1,5 +1,33 @@
 import getContent from "./../../utils/getContent.js";
 import getVehicleName from "./../../utils/getVehicleName.js";
+function statusPressure(status) {
+  switch (status) {
+    case "SHARP_INCREASE":
+      return "резкое увеличение";
+      break;
+    case "SHARP_DECREASE":
+      return "резкое уменьшение";
+      break;
+    case "MIN_WORK_RANGE":
+      return "значение меньше рабочего диапазона";
+      break;
+    case "MAX_WORK_RANGE":
+      return "значение больше рабочего диапазона";
+      break;
+    case "STABLE":
+      return "все в норме";
+      break;
+    case "INCREASING":
+      return "незначительное увеличение";
+      break;
+    case "DECREASING":
+      return "незначительное уменьшение";
+      break;
+    default:
+      return "все в норме";
+      break;
+  }
+}
 function getWheels({ axleId, vehicleConf, logs, service }) {
   return vehicleConf.wheels.map((elem, i) => {
     let wheelPosition = "wheel_front_left";
@@ -37,13 +65,13 @@ function getWheels({ axleId, vehicleConf, logs, service }) {
                 <span className="tooltipText commonPropertyWheel__description">
                   Статус давления
                 </span>
-                {
+                {statusPressure(
                   logs.wheels.wheels.find(
                     (ele) =>
                       ele.sensor.mac ===
                       vehicleConf.wheels.find((el) => el.id === elem.id).tpmId,
-                  ).statusPressure
-                }
+                  ).statusPressure,
+                )}
               </div>
               <div className="tooltip commonPropertyWheel__prop">
                 <span className="tooltipText commonPropertyWheel__description">
@@ -156,54 +184,6 @@ function getWheels({ axleId, vehicleConf, logs, service }) {
       </div>
     ) : null;
   });
-  // return (
-  //   <div className="wheel wheel_front_left axle__wheel">
-  //     <div className="wheel__commonProperty commonPropertyWheel">
-  //       <h2 className="commonPropertyWheel__title titleWheel">Колесо</h2>
-  //       <div className="tooltip commonPropertyWheel__prop">
-  //         <span className="tooltipText commonPropertyWheel__description">
-  //           Уникальный идентификатор колеса
-  //         </span>
-  //         {id}
-  //       </div>
-  //     </div>
-  //     <div className="sensor sensor_tp">
-  //       <div className="sensor__commonProperty">
-  //         <h2 className="commonPropertySensor__title titleSensor">
-  //           Датчик "Давление в шинах"
-  //         </h2>
-  //         <div className="tooltip commonPropertySensor__prop">
-  //           {" "}
-  //           <span className="tooltipText commonPropertySensor__description">
-  //             Идентификатор датчика
-  //           </span>
-  //           {"{"}idSensor{"}"}{" "}
-  //         </div>
-  //         <div className="tooltip commonPropertySensor__prop">
-  //           {" "}
-  //           <span className="tooltipText commonPropertySensor__description">
-  //             Уникальный Bluetooth-адрес
-  //           </span>{" "}
-  //           {"{"}mac{"}"}{" "}
-  //         </div>
-  //         <div className="tooltip commonPropertySensor__prop">
-  //           {" "}
-  //           <span className="tooltipText commonPropertySensor__description">
-  //             Имя датчика
-  //           </span>
-  //           {"{"}name{"}"}
-  //         </div>
-  //         <div className="tooltip commonPropertySensor__prop">
-  //           {" "}
-  //           <span className="tooltipText commonPropertySensor__description">
-  //             Роль (MASTER или SLAVE)
-  //           </span>
-  //           {"{"}role{"}"}{" "}
-  //         </div>
-  //       </div>
-  //     </div>
-  //   </div>
-  // );
 }
 function getAxles({ circuitId, vehicleConf, logs = null, service }) {
   return vehicleConf.axles.map((elem, i) => {
@@ -280,195 +260,6 @@ function getAxles({ circuitId, vehicleConf, logs = null, service }) {
             </div>
           </div>
           {getWheels({ vehicleConf, logs, service, axleId: elem.id })}
-
-          {/* <div className="wheel wheel_front_left axle__wheel">
-            <div className="wheel__commonProperty commonPropertyWheel">
-              <h2 className="commonPropertyWheel__title titleWheel">Колесо</h2>
-              <div className="tooltip commonPropertyWheel__prop">
-                {" "}
-                <span className="tooltipText commonPropertyWheel__description">
-                  Уникальный идентификатор колеса
-                </span>{" "}
-                {"{"}id{"}"}{" "}
-              </div>
-            </div>
-            <div className="sensor sensor_tp">
-              <div className="sensor__commonProperty">
-                <h2 className="commonPropertySensor__title titleSensor">
-                  Датчик "Давление в шинах"
-                </h2>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Идентификатор датчика
-                  </span>
-                  {"{"}idSensor{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Уникальный Bluetooth-адрес
-                  </span>{" "}
-                  {"{"}mac{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Имя датчика
-                  </span>
-                  {"{"}name{"}"}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Роль (MASTER или SLAVE)
-                  </span>
-                  {"{"}role{"}"}{" "}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="wheel wheel_front_right axle__wheel">
-            <div className="wheel__commonProperty commonPropertyWheel">
-              <h2 className="commonPropertyWheel__title titleWheel">Колесо</h2>
-              <div className="tooltip commonPropertyWheel__prop">
-                {" "}
-                <span className="tooltipText commonPropertyWheel__description">
-                  Уникальный идентификатор колеса
-                </span>{" "}
-                {"{"}id{"}"}{" "}
-              </div>
-            </div>
-            <div className="sensor sensor_tp">
-              <div className="sensor__commonProperty">
-                <h2 className="commonPropertySensor__title titleSensor">
-                  Датчик "Давление в шинах"
-                </h2>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Идентификатор датчика
-                  </span>
-                  {"{"}idSensor{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Уникальный Bluetooth-адрес
-                  </span>{" "}
-                  {"{"}mac{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Имя датчика
-                  </span>
-                  {"{"}name{"}"}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Роль (MASTER или SLAVE)
-                  </span>
-                  {"{"}role{"}"}{" "}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="wheel wheel_rear_left axle__wheel">
-            <div className="wheel__commonProperty commonPropertyWheel">
-              <h2 className="commonPropertyWheel__title titleWheel">Колесо</h2>
-              <div className="tooltip commonPropertyWheel__prop">
-                {" "}
-                <span className="tooltipText commonPropertyWheel__description">
-                  Уникальный идентификатор колеса
-                </span>{" "}
-                {"{"}id{"}"}{" "}
-              </div>
-            </div>
-            <div className="sensor sensor_tp">
-              <div className="sensor__commonProperty">
-                <h2 className="commonPropertySensor__title titleSensor">
-                  Датчик "Давление в шинах"
-                </h2>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Идентификатор датчика
-                  </span>
-                  {"{"}idSensor{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Уникальный Bluetooth-адрес
-                  </span>{" "}
-                  {"{"}mac{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Имя датчика
-                  </span>
-                  {"{"}name{"}"}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Роль (MASTER или SLAVE)
-                  </span>
-                  {"{"}role{"}"}{" "}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="wheel wheel_rear_right axle__wheel">
-            <div className="wheel__commonProperty commonPropertyWheel">
-              <h2 className="commonPropertyWheel__title titleWheel">Колесо</h2>
-              <div className="tooltip commonPropertyWheel__prop">
-                {" "}
-                <span className="tooltipText commonPropertyWheel__description">
-                  Уникальный идентификатор колеса
-                </span>{" "}
-                {"{"}id{"}"}{" "}
-              </div>
-            </div>
-            <div className="sensor sensor_tp">
-              <div className="sensor__commonProperty">
-                <h2 className="commonPropertySensor__title titleSensor">
-                  Датчик "Давление в шинах"
-                </h2>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Идентификатор датчика
-                  </span>
-                  {"{"}idSensor{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Уникальный Bluetooth-адрес
-                  </span>{" "}
-                  {"{"}mac{"}"}{" "}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Имя датчика
-                  </span>
-                  {"{"}name{"}"}
-                </div>
-                <div className="tooltip commonPropertySensor__prop">
-                  {" "}
-                  <span className="tooltipText commonPropertySensor__description">
-                    Роль (MASTER или SLAVE)
-                  </span>
-                  {"{"}role{"}"}{" "}
-                </div>
-              </div>
-            </div>
-          </div> */}
         </div>
       );
   });
@@ -476,7 +267,7 @@ function getAxles({ circuitId, vehicleConf, logs = null, service }) {
 
 function getALSsensors(circuitId, vehicleConf) {
   if (vehicleConf?.airSprings?.length) {
-    return vehicleConf?.airSprings.map((element) => {
+    return vehicleConf?.airSprings.map((element, i) => {
       const sensor = vehicleConf?.sensors.find(
         (elem) =>
           elem.mac === element.sensorId && element.circuitId === circuitId,
@@ -492,6 +283,7 @@ function getALSsensors(circuitId, vehicleConf) {
                   ? "sensor_right"
                   : null)
             }
+            key={i}
           >
             <div className="sensor__commonProperty">
               <h2 className="commonPropertySensor__title titleSensor">
@@ -892,451 +684,41 @@ export default function WholeVehicle({
                 logs,
                 service,
               })}
-              {/* <div className="axle circuit__axle">
-                <div className="axle__commonProperty commonPropertyAxle">
-                  <h2 className="commonPropertyAxle__title commonPropertyAxle">
-                    Ось
-                  </h2>
-                  <div className="tooltip commonPropertyAxle__prop">
-                    {" "}
-                    <span className="tooltipText  commonPropertyAxle__description">
-                      Уникальный идентификатор оси
-                    </span>
-                    {"{"}id{"}"}{" "}
-                  </div>
-                  <div className="tooltip commonPropertyAxle__prop">
-                    {" "}
-                    <span className="tooltipText  commonPropertyAxle__description">
-                      Номер оси
-                    </span>{" "}
-                    {"{"}num{"}"}
-                  </div>
-                  <div className="tooltip commonPropertyAxle__prop">
-                    {" "}
-                    <span className="tooltipText  commonPropertyAxle__description">
-                      Признак «ленивой» оси (подъемная/неактивная)
-                    </span>{" "}
-                    {"{"}isLazy{"}"}{" "}
-                  </div>
-                  <div className="gaParams gaParams__load axle__gaParams">
-                    <h3 className="gaParams__title">
-                      Параметры сервиса "Нагрузка на ось
-                    </h3>
-                    <div className="tooltip gaParams__prop">
-                      {" "}
-                      <span className="tooltipText gaParams__description">
-                        Вес оси(кг) при пустом TC{" "}
-                      </span>
-                      {"{"}axleParams.empty{"}"}{" "}
-                    </div>
-                    <div className="tooltip gaParams__prop">
-                      {" "}
-                      <span className="tooltipText gaParams__description">
-                        Вес оси(кг) при нагруженном TC
-                      </span>{" "}
-                      {"{"}axleParams.loaded{"}"}{" "}
-                    </div>
-                    <div className="logs gaParams__logs">
-                      <h4 className="logs__title">
-                        Лог сервиса "Нагрузка на ось"
-                      </h4>
-                      <div className="tooltip logs__prop">
-                        {" "}
-                        <span className="tooltipText logs__description">
-                          Вес (кг):
-                        </span>{" "}
-                        {"{"}axles[x].weight{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="wheel wheel_front_left axle__wheel">
-                  <div className="wheel__commonProperty commonPropertyWheel">
-                    <h2 className="commonPropertyWheel__title titleWheel">
-                      Колесо
-                    </h2>
-                    <div className="tooltip commonPropertyWheel__prop">
-                      {" "}
-                      <span className="tooltipText commonPropertyWheel__description">
-                        Уникальный идентификатор колеса
-                      </span>{" "}
-                      {"{"}id{"}"}{" "}
-                    </div>
-                  </div>
-                  <div className="sensor sensor_tp">
-                    <div className="sensor__commonProperty">
-                      <h2 className="commonPropertySensor__title titleSensor">
-                        Датчик "Давление в шинах"
-                      </h2>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Идентификатор датчика
-                        </span>
-                        {"{"}idSensor{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Уникальный Bluetooth-адрес
-                        </span>{" "}
-                        {"{"}mac{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Имя датчика
-                        </span>
-                        {"{"}name{"}"}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Роль (MASTER или SLAVE)
-                        </span>
-                        {"{"}role{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="wheel wheel_front_right axle__wheel">
-                  <div className="wheel__commonProperty commonPropertyWheel">
-                    <h2 className="commonPropertyWheel__title titleWheel">
-                      Колесо
-                    </h2>
-                    <div className="tooltip commonPropertyWheel__prop">
-                      {" "}
-                      <span className="tooltipText commonPropertyWheel__description">
-                        Уникальный идентификатор колеса
-                      </span>{" "}
-                      {"{"}id{"}"}{" "}
-                    </div>
-                  </div>
-                  <div className="sensor sensor_tp">
-                    <div className="sensor__commonProperty">
-                      <h2 className="commonPropertySensor__title titleSensor">
-                        Датчик "Давление в шинах"
-                      </h2>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Идентификатор датчика
-                        </span>
-                        {"{"}idSensor{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Уникальный Bluetooth-адрес
-                        </span>{" "}
-                        {"{"}mac{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Имя датчика
-                        </span>
-                        {"{"}name{"}"}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Роль (MASTER или SLAVE)
-                        </span>
-                        {"{"}role{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="wheel wheel_rear_left axle__wheel">
-                  <div className="wheel__commonProperty commonPropertyWheel">
-                    <h2 className="commonPropertyWheel__title titleWheel">
-                      Колесо
-                    </h2>
-                    <div className="tooltip commonPropertyWheel__prop">
-                      {" "}
-                      <span className="tooltipText commonPropertyWheel__description">
-                        Уникальный идентификатор колеса
-                      </span>{" "}
-                      {"{"}id{"}"}{" "}
-                    </div>
-                  </div>
-                  <div className="sensor sensor_tp">
-                    <div className="sensor__commonProperty">
-                      <h2 className="commonPropertySensor__title titleSensor">
-                        Датчик "Давление в шинах"
-                      </h2>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Идентификатор датчика
-                        </span>
-                        {"{"}idSensor{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Уникальный Bluetooth-адрес
-                        </span>{" "}
-                        {"{"}mac{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Имя датчика
-                        </span>
-                        {"{"}name{"}"}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Роль (MASTER или SLAVE)
-                        </span>
-                        {"{"}role{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="wheel wheel_rear_right axle__wheel">
-                  <div className="wheel__commonProperty commonPropertyWheel">
-                    <h2 className="commonPropertyWheel__title titleWheel">
-                      Колесо
-                    </h2>
-                    <div className="tooltip commonPropertyWheel__prop">
-                      {" "}
-                      <span className="tooltipText commonPropertyWheel__description">
-                        Уникальный идентификатор колеса
-                      </span>{" "}
-                      {"{"}id{"}"}{" "}
-                    </div>
-                  </div>
-                  <div className="sensor sensor_tp">
-                    <div className="sensor__commonProperty">
-                      <h2 className="commonPropertySensor__title titleSensor">
-                        Датчик "Давление в шинах"
-                      </h2>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Идентификатор датчика
-                        </span>
-                        {"{"}idSensor{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Уникальный Bluetooth-адрес
-                        </span>{" "}
-                        {"{"}mac{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Имя датчика
-                        </span>
-                        {"{"}name{"}"}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Роль (MASTER или SLAVE)
-                        </span>
-                        {"{"}role{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
-              {/* <div className="axle circuit__axle">
-                <div className="axle__commonProperty commonPropertyAxle">
-                  <h2 className="commonPropertyAxle__title commonPropertyAxle">
-                    Ось
-                  </h2>
-                  <div className="tooltip commonPropertyAxle__prop">
-                    {" "}
-                    <span className="tooltipText  commonPropertyAxle__description">
-                      Уникальный идентификатор оси
-                    </span>
-                    {"{"}id{"}"}{" "}
-                  </div>
-                  <div className="tooltip commonPropertyAxle__prop">
-                    {" "}
-                    <span className="tooltipText  commonPropertyAxle__description">
-                      Номер оси
-                    </span>{" "}
-                    {"{"}num{"}"}
-                  </div>
-                  <div className="tooltip commonPropertyAxle__prop">
-                    {" "}
-                    <span className="tooltipText  commonPropertyAxle__description">
-                      Признак «ленивой» оси (подъемная/неактивная)
-                    </span>{" "}
-                    {"{"}isLazy{"}"}{" "}
-                  </div>
-                  <div className="gaParams gaParams__load axle__gaParams">
-                    <h3 className="gaParams__title">
-                      Параметры сервиса "Нагрузка на ось
-                    </h3>
-                    <div className="tooltip gaParams__prop">
-                      {" "}
-                      <span className="tooltipText gaParams__description">
-                        Вес оси(кг) при пустом TC{" "}
-                      </span>
-                      {"{"}axleParams.empty{"}"}{" "}
-                    </div>
-                    <div className="tooltip gaParams__prop">
-                      {" "}
-                      <span className="tooltipText gaParams__description">
-                        Вес оси(кг) при нагруженном TC
-                      </span>{" "}
-                      {"{"}axleParams.loaded{"}"}{" "}
-                    </div>
-                    <div className="logs gaParams__logs">
-                      <h4 className="logs__title">
-                        Лог сервиса "Нагрузка на ось"
-                      </h4>
-                      <div className="tooltip logs__prop">
-                        {" "}
-                        <span className="tooltipText logs__description">
-                          Вес (кг):
-                        </span>{" "}
-                        {"{"}axles[x].weight{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="wheel wheel_front_left axle__wheel">
-                  <div className="wheel__commonProperty commonPropertyWheel">
-                    <h2 className="commonPropertyWheel__title titleWheel">
-                      Колесо
-                    </h2>
-                    <div className="tooltip commonPropertyWheel__prop">
-                      {" "}
-                      <span className="tooltipText commonPropertyWheel__description">
-                        Уникальный идентификатор колеса
-                      </span>{" "}
-                      {"{"}id{"}"}{" "}
-                    </div>
-                  </div>
-                  <div className="sensor sensor_tp">
-                    <div className="sensor__commonProperty">
-                      <h2 className="commonPropertySensor__title titleSensor">
-                        Датчик "Давление в шинах"
-                      </h2>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Идентификатор датчика
-                        </span>
-                        {"{"}idSensor{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Уникальный Bluetooth-адрес
-                        </span>{" "}
-                        {"{"}mac{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Имя датчика
-                        </span>
-                        {"{"}name{"}"}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Роль (MASTER или SLAVE)
-                        </span>
-                        {"{"}role{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="wheel wheel_front_right axle__wheel">
-                  <div className="wheel__commonProperty commonPropertyWheel">
-                    <h2 className="commonPropertyWheel__title titleWheel">
-                      Колесо
-                    </h2>
-                    <div className="tooltip commonPropertyWheel__prop">
-                      {" "}
-                      <span className="tooltipText commonPropertyWheel__description">
-                        Уникальный идентификатор колеса
-                      </span>{" "}
-                      {"{"}id{"}"}{" "}
-                    </div>
-                  </div>
-                  <div className="sensor sensor_tp">
-                    <div className="sensor__commonProperty">
-                      <h2 className="commonPropertySensor__title titleSensor">
-                        Датчик "Давление в шинах"
-                      </h2>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Идентификатор датчика
-                        </span>
-                        {"{"}idSensor{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Уникальный Bluetooth-адрес
-                        </span>{" "}
-                        {"{"}mac{"}"}{" "}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Имя датчика
-                        </span>
-                        {"{"}name{"}"}
-                      </div>
-                      <div className="tooltip commonPropertySensor__prop">
-                        {" "}
-                        <span className="tooltipText commonPropertySensor__description">
-                          Роль (MASTER или SLAVE)
-                        </span>
-                        {"{"}role{"}"}{" "}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
             </div>
           );
         })}
         {vehicleConf.spareWheel.map((el, i) => {
-
-        return <div className="wheel wheel_spare vehicle__wheel" key={i}>
-          <div className="wheel__commonProperty commonPropertyWheel">
-            <h2 className="commonPropertyWheel__title titleWheel">
-              Запасное колесо
-            </h2>
-            <div className="tooltip commonPropertyWheel__prop">
-              <span className="tooltipText commonPropertyWheel__description">
-                Уникальный идентификатор колеса
-              </span>
-              {el.id}
-            </div>
-          </div>
-          {el.tpmId ? <div className="sensor sensor_tp">
-            <div className="sensor__commonProperty">
-              <h2 className="commonPropertySensor__title titleSensor">
-                Датчик "Давление в шинах"
-              </h2>
-              <div className="tooltip commonPropertySensor__prop">
-                <span className="tooltipText commonPropertySensor__description">
-                  Идентификатор датчика
-                </span>
-                {el.tpmId}
+          return (
+            <div className="wheel wheel_spare vehicle__wheel" key={i}>
+              <div className="wheel__commonProperty commonPropertyWheel">
+                <h2 className="commonPropertyWheel__title titleWheel">
+                  Запасное колесо
+                </h2>
+                <div className="tooltip commonPropertyWheel__prop">
+                  <span className="tooltipText commonPropertyWheel__description">
+                    Уникальный идентификатор колеса
+                  </span>
+                  {el.id}
+                </div>
               </div>
+              {el.tpmId ? (
+                <div className="sensor sensor_tp">
+                  <div className="sensor__commonProperty">
+                    <h2 className="commonPropertySensor__title titleSensor">
+                      Датчик "Давление в шинах"
+                    </h2>
+                    <div className="tooltip commonPropertySensor__prop">
+                      <span className="tooltipText commonPropertySensor__description">
+                        Идентификатор датчика
+                      </span>
+                      {el.tpmId}
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
-          </div> : null}
-        </div>
+          );
         })}
-
       </div>
     );
   }
